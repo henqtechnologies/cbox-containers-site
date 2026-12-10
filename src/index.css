@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.font-heading {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Hides content visually but keeps it in the accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+@media (pointer: coarse) {
+  .form-control {
+    min-height: 52px;
+  }
+}
+
+.form-control:focus-visible {
+  outline: 3px solid #141b21;
+  outline-offset: 2px;
+}
+
+.error-msg {
+  display: none;
+}
+
+:is(.form-control:user-invalid, .form-control.user-invalid-fallback) {
+  border-color: #d93025;
+  background-color: #fef2f2;
+}
+
+:is(.form-control:user-invalid, .form-control.user-invalid-fallback) ~ .error-msg {
+  display: flex;
+}
+
+:is(.form-control:user-valid, .form-control.user-valid-fallback) {
+  border-color: #15803d;
+}
+
+.quote-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.quote-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}

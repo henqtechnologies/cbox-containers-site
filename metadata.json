@@ -1,0 +1,6 @@
+{
+  "name": "CBOX Containers - Venda de Containers Marítimos e Modulares",
+  "description": "Venda de containers marítimos Dry, High Cube, Reefer e Projetos Especiais com garantia de qualidade, laudo IICL e entrega em todo o Brasil.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
