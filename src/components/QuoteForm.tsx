@@ -21,7 +21,9 @@ interface QuoteFormData {
   email: string;
   phone: string;
   model: string;
+  cep: string;
   message: string;
+  consent: boolean;
 }
 
 const INITIAL_FORM_DATA: QuoteFormData = {
@@ -29,8 +31,19 @@ const INITIAL_FORM_DATA: QuoteFormData = {
   email: '',
   phone: '',
   model: '',
+  cep: '',
   message: '',
+  consent: false,
 };
+
+const FORM_MODEL_OPTIONS: string[] = [
+  ...PRODUCTS.flatMap((product) =>
+    product.id === 'container-dry'
+      ? ["Container Dry 20'", "Container Dry 40'"]
+      : [product.name]
+  ),
+  'Outro / Projeto Sob Medida',
+];
 
 const spokenText = (node: HTMLElement): string => {
   const copy = node.cloneNode(true) as HTMLElement;
@@ -247,8 +260,12 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
   const handleFieldChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const target = e.target;
+    if (target instanceof HTMLInputElement && target.type === 'checkbox') {
+      setFormData((prev) => ({ ...prev, [target.name]: target.checked }));
+      return;
+    }
+    setFormData((prev) => ({ ...prev, [target.name]: target.value }));
   };
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -260,7 +277,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
       email: formData.email.trim(),
       phone: formData.phone.trim(),
       model: formData.model,
+      cep: formData.cep.trim(),
       message: formData.message.trim(),
+      consent: formData.consent,
     });
   };
 
@@ -279,6 +298,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
       `E-mail: ${data.email}`,
       `Telefone: ${data.phone}`,
       `Modelo: ${data.model}`,
+      `CEP: ${data.cep}`,
     ];
     if (data.message) {
       lines.push(`Mensagem: ${data.message}`);
@@ -293,6 +313,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
       `E-mail: ${data.email}`,
       `Telefone: ${data.phone}`,
       `Modelo: ${data.model}`,
+      `CEP: ${data.cep}`,
       data.message ? `Mensagem: ${data.message}` : '',
     ]
       .filter(Boolean)
@@ -310,12 +331,17 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
   const phoneErrorId = `${baseId}-phone-error`;
   const modelId = `${baseId}-model`;
   const modelErrorId = `${baseId}-model-error`;
+  const cepId = `${baseId}-cep`;
+  const cepHintId = `${baseId}-cep-hint`;
+  const cepErrorId = `${baseId}-cep-error`;
   const messageId = `${baseId}-message`;
+  const consentId = `${baseId}-consent`;
+  const consentErrorId = `${baseId}-consent-error`;
 
   const hasCustomInitialModel =
-    Boolean(initialContainerType) &&
-    !PRODUCTS.some((product) => product.name === initialContainerType) &&
-    initialContainerType !== 'Outro / Projeto Sob Medida';
+    typeof initialContainerType === 'string' &&
+    initialContainerType.length > 0 &&
+    !FORM_MODEL_OPTIONS.includes(initialContainerType);
 
   if (submittedData) {
     return (
@@ -352,6 +378,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
             <div className="flex flex-wrap gap-x-2">
               <dt className="font-semibold text-slate-900">Telefone:</dt>
               <dd className="text-slate-700">{submittedData.phone}</dd>
+            </div>
+            <div className="flex flex-wrap gap-x-2">
+              <dt className="font-semibold text-slate-900">CEP:</dt>
+              <dd className="text-slate-700">{submittedData.cep}</dd>
             </div>
             {submittedData.message && (
               <div className="flex flex-wrap gap-x-2">
@@ -415,7 +445,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
       >
         <div className="flex flex-col gap-1.5">
           <label htmlFor={nameId} className="text-sm font-semibold text-[#141b21]">
-            Nome completo <span className="text-[#e12411]" aria-hidden="true">*</span>
+            Nome<span className="text-[#e12411]" aria-hidden="true">*</span>
           </label>
           <input
             id={nameId}
@@ -431,24 +461,22 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
             value={formData.name}
             onChange={handleFieldChange}
             data-error={nameErrorId}
-            placeholder="Seu nome completo"
+            placeholder="Informe seu nome"
             className="form-control w-full rounded-md border border-[#767676] bg-white px-3.5 py-2.5 text-[#141b21] placeholder:text-slate-500 transition-colors"
           />
           <div id={nameErrorId} className="error-msg items-start gap-1.5 text-sm text-[#b91c1c] mt-0.5">
             <span role="img" aria-label="Erro" className="shrink-0 mt-0.5">
               <AlertCircle className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span>Informe seu nome completo (mínimo de 2 caracteres).</span>
+            <span>Informe seu nome (mínimo de 2 caracteres).</span>
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor={emailId} className="text-sm font-semibold text-[#141b21]">
-            E-mail <span className="text-[#e12411]" aria-hidden="true">*</span>
+            E-mail <span className="text-[#e12411]" aria-hidden="true"></span>
           </label>
-          <span id={emailHintId} className="text-xs text-slate-600">
-            Formato: voce@empresa.com.br
-          </span>
+
           <input
             id={emailId}
             name="email"
@@ -464,7 +492,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
             value={formData.email}
             onChange={handleFieldChange}
             data-error={emailErrorId}
-            placeholder="voce@empresa.com.br"
+            placeholder="seu@email.com"
             className="form-control w-full rounded-md border border-[#767676] bg-white px-3.5 py-2.5 text-[#141b21] placeholder:text-slate-500 transition-colors"
           />
           <div id={emailErrorId} className="error-msg items-start gap-1.5 text-sm text-[#b91c1c] mt-0.5">
@@ -527,18 +555,49 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
             {hasCustomInitialModel && initialContainerType && (
               <option value={initialContainerType}>{initialContainerType}</option>
             )}
-            {PRODUCTS.map((product) => (
-              <option key={product.id} value={product.name}>
-                {product.name}
+            {FORM_MODEL_OPTIONS.map((modelOption) => (
+              <option key={modelOption} value={modelOption}>
+                {modelOption}
               </option>
             ))}
-            <option value="Outro / Projeto Sob Medida">Outro / Projeto Sob Medida</option>
           </select>
           <div id={modelErrorId} className="error-msg items-start gap-1.5 text-sm text-[#b91c1c] mt-0.5">
             <span role="img" aria-label="Erro" className="shrink-0 mt-0.5">
               <AlertCircle className="w-4 h-4" aria-hidden="true" />
             </span>
             <span>Selecione um modelo de container da lista.</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <label htmlFor={cepId} className="text-sm font-semibold text-[#141b21]">
+            CEP de entrega <span className="text-[#e12411]" aria-hidden="true">*</span>
+          </label>
+          <span id={cepHintId} className="text-xs text-slate-600">
+            Formato: 00000-000
+          </span>
+          <input
+            id={cepId}
+            name="cep"
+            type="text"
+            required
+            maxLength={10}
+            pattern="\s*\d{2}\.?\d{3}-?\d{3}\s*"
+            inputMode="numeric"
+            autoComplete="postal-code"
+            enterKeyHint="next"
+            aria-describedby={cepHintId}
+            value={formData.cep}
+            onChange={handleFieldChange}
+            data-error={cepErrorId}
+            placeholder="29000-000"
+            className="form-control w-full rounded-md border border-[#767676] bg-white px-3.5 py-2.5 text-[#141b21] placeholder:text-slate-500 transition-colors"
+          />
+          <div id={cepErrorId} className="error-msg items-start gap-1.5 text-sm text-[#b91c1c] mt-0.5">
+            <span role="img" aria-label="Erro" className="shrink-0 mt-0.5">
+              <AlertCircle className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span>Informe um CEP válido com 8 dígitos (ex: 29000-000).</span>
           </div>
         </div>
 
@@ -554,9 +613,42 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
             enterKeyHint="done"
             value={formData.message}
             onChange={handleFieldChange}
-            placeholder="Informe a cidade e estado de entrega, o CEP, quantidade ou dúvidas sobre o container..."
+            placeholder="Tire suas dúvidas aqui..."
             className="form-control w-full rounded-md border border-[#767676] bg-white px-3.5 py-2.5 text-[#141b21] placeholder:text-slate-500 transition-colors resize-y"
           />
+        </div>
+
+        <div className="consent-field flex flex-col gap-1.5">
+          <div className="flex items-start gap-3">
+            <input
+              id={consentId}
+              name="consent"
+              type="checkbox"
+              required
+              checked={formData.consent}
+              onChange={handleFieldChange}
+              data-error={consentErrorId}
+              className="form-checkbox mt-0.5 h-5 w-5 shrink-0 rounded border border-[#767676] accent-[#e12411] cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#141b21]"
+            />
+            <label htmlFor={consentId} className="text-xs sm:text-sm text-slate-700 leading-relaxed cursor-pointer py-0.5">
+              Concordo com o compartilhamento e tratamento dos meus dados pessoais para atendimento desta solicitação de orçamento, conforme o{' '}
+              <a
+                href="/aviso-de-privacidade.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#c01d0c] hover:text-[#e12411] underline underline-offset-2"
+              >
+                Aviso de Privacidade
+              </a>
+              . <span className="text-[#e12411]" aria-hidden="true">*</span>
+            </label>
+          </div>
+          <div id={consentErrorId} className="error-msg items-start gap-1.5 text-sm text-[#b91c1c] mt-0.5">
+            <span role="img" aria-label="Erro" className="shrink-0 mt-0.5">
+              <AlertCircle className="w-4 h-4" aria-hidden="true" />
+            </span>
+            <span>Você precisa concordar com o compartilhamento dos dados para enviar a solicitação.</span>
+          </div>
         </div>
 
         <div className="pt-2">

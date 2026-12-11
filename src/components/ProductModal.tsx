@@ -113,9 +113,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         {/* Footer Actions */}
         <div className="p-4 sm:p-6 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-slate-500 text-center sm:text-left">
-            Venda direta com nota fiscal e laudo técnico de estanqueidade.
-          </p>
+
           <button
             onClick={() => {
               onClose();

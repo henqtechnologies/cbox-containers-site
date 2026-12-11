@@ -104,7 +104,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
                 Venda de containers marítimos e modulares para todo o Brasil
               </p>
               <p className="text-xs text-slate-400">
-                Arraial do Cabo - RJ / Atendimento em todo o Brasil.
+                Vitória - ES / Atendimento em todo o Brasil.
               </p>
             </div>
           </div>

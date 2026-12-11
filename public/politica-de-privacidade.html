@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade | CBOX Containers</title>
+  <meta name="theme-color" content="#141b21">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="icon" type="image/png" href="/logos/nova-logo3.png">
+  <style>
+    :root {
+      --escuro: #141b21;
+      --rodape: #0e1318;
+      --vermelho: #e12411;
+      --vermelho-hover: #c01d0c;
+      --fundo: #f8f9fa;
+      --branco: #ffffff;
+      --texto: #141b21;
+      --suave: #475569;
+      --borda: #e2e8f0;
+      --destaque-bg: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--texto);
+      background: var(--fundo);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borda);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .topbar-inner,
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 56px;
+      width: auto;
+      display: block;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--texto);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--vermelho);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.625rem 1.25rem;
+      background: var(--vermelho);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 0.375rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--vermelho-hover);
+      color: #ffffff;
+    }
+
+    header.hero {
+      background: var(--escuro);
+      color: #ffffff;
+      padding: 3rem 1.25rem;
+      border-bottom: 4px solid var(--vermelho);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vermelho);
+      margin-bottom: 0.75rem;
+    }
+
+    .kicker-dot {
+      width: 0.55rem;
+      height: 0.55rem;
+      background: var(--vermelho);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .kicker-brand {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    header.hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    header.hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 2rem auto 3rem;
+      background: var(--branco);
+      padding: 2.5rem;
+      border: 1px solid var(--borda);
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 25px -5px rgba(20, 27, 33, 0.06);
+    }
+
+    .meta-updated {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.35rem 0.75rem;
+      background: #f1f5f9;
+      border: 1px solid var(--borda);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      color: var(--suave);
+      margin-bottom: 1.5rem;
+    }
+
+    .meta-updated strong {
+      color: var(--texto);
+    }
+
+    h2 {
+      color: var(--texto);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-top: 2.25rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    h3 {
+      color: var(--texto);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p,
+    li,
+    td,
+    th {
+      font-size: 0.98rem;
+      color: #334155;
+    }
+
+    ul {
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin: 1.25rem 0;
+      border: 1px solid var(--borda);
+      border-radius: 0.5rem;
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      --col-2: "Finalidade";
+      --col-3: "Base legal";
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--borda);
+      border-right: 1px solid var(--borda);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+
+    thead th {
+      background: var(--escuro);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr:hover td {
+      background: #f8fafc;
+    }
+
+    .destaque {
+      background: var(--destaque-bg);
+      border-left: 4px solid var(--vermelho);
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 0.375rem 0.375rem 0;
+      color: var(--texto);
+    }
+
+    main a {
+      color: var(--vermelho-hover);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    main a:hover {
+      color: var(--vermelho);
+    }
+
+    a:focus-visible,
+    .table-wrapper:focus-visible {
+      outline: 3px solid var(--escuro);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    footer {
+      background: var(--rodape);
+      color: #94a3b8;
+      border-top: 1px solid #1e293b;
+      font-size: 0.85rem;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @container (width < 600px) {
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        padding: 0.75rem;
+      }
+
+      tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--borda);
+        border-radius: 0.5rem;
+        overflow: hidden;
+      }
+
+      tr:last-child {
+        margin-block-end: 0;
+      }
+
+      td {
+        border-right: 0;
+      }
+
+      td:first-child {
+        background: #f1f5f9;
+        font-weight: 700;
+        color: var(--texto);
+      }
+
+      td:nth-child(2)::before {
+        content: var(--col-2) ": ";
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--suave);
+        margin-block-end: 0.25rem;
+      }
+
+      td:nth-child(3)::before {
+        content: var(--col-3) ": ";
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--suave);
+        margin-block-end: 0.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header.hero {
+        padding: 2.25rem 1rem;
+      }
+
+      main {
+        margin: 1rem 0.75rem 2rem;
+        width: auto;
+        padding: 1.5rem 1.15rem;
+      }
+
+      .brand img {
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="topbar" aria-label="Navegação da página">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="CBOX Containers - Página Inicial">
+        <img src="/logos/nova-logo3.png" alt="CBOX Containers">
+      </a>
+      <div class="topbar-actions">
+        <a href="/aviso-de-privacidade.html" class="nav-link">Aviso de Privacidade</a>
+        <a href="/" class="btn-primary">Voltar ao site</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>Privacidade e LGPD</span>
+        <span aria-hidden="true">·</span>
+        <span class="kicker-brand">CBOX Containers</span>
+      </div>
+      <h1>Política de Privacidade</h1>
+      <p>Como a CBOX Containers trata e protege seus dados pessoais</p>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta-updated"><strong>Última atualização:</strong> <span>10/12/2026</span></p>
+
+    <p>A <strong>CBOX Containers</strong> respeita sua privacidade e está comprometida com o tratamento de dados
+      pessoais de forma transparente, segura e de acordo com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei
+      nº 13.709/2018), o Código de Defesa do Consumidor e o Marco Civil da Internet.</p>
+
+    <p>Esta Política de Privacidade explica quais dados coletamos, por que coletamos, como usamos, com quem podemos
+      compartilhar, por quanto tempo guardamos e como você pode exercer seus direitos. Ela se aplica ao site
+      institucional da CBOX Containers, incluindo o formulário de orçamento, os links para redes sociais e o
+      contato por WhatsApp.</p>
+
+    <div class="destaque">
+      <strong>Em resumo:</strong> a CBOX Containers utiliza os dados informados no formulário para responder ao
+      seu pedido de orçamento e elaborar uma proposta. Não vendemos dados pessoais. O envio de marketing depende
+      de consentimento. Você pode solicitar acesso, correção ou exclusão dos seus dados pelo canal do encarregado.
+    </div>
+
+    <h2 id="definicoes">1. Definições importantes</h2>
+    <p>Para facilitar a leitura, utilizamos as definições da LGPD:</p>
+    <ul>
+      <li><strong>Dado pessoal:</strong> informação relacionada a pessoa natural identificada ou identificável;</li>
+      <li><strong>Titular:</strong> pessoa natural a quem se referem os dados pessoais;</li>
+      <li><strong>Controlador:</strong> quem toma as decisões sobre o tratamento dos dados pessoais;</li>
+      <li><strong>Operador:</strong> quem realiza o tratamento em nome do controlador;</li>
+      <li><strong>Tratamento:</strong> qualquer operação realizada com dados pessoais, como coleta, uso,
+        armazenamento, compartilhamento e eliminação.</li>
+    </ul>
+
+    <h2 id="dados">2. Quais dados coletamos</h2>
+
+    <h3>2.1. Dados informados por você</h3>
+    <p>No formulário de orçamento, podemos coletar:</p>
+    <ul>
+      <li>Nome;</li>
+      <li>E-mail;</li>
+      <li>CEP;</li>
+      <li>Telefone;</li>
+      <li>Modelo de container de interesse;</li>
+      <li>Mensagem ou observações que você decidir enviar.</li>
+    </ul>
+    <p>Não solicitamos dados pessoais sensíveis, como dados de saúde, origem racial ou étnica, convicção religiosa,
+      opinião política, filiação sindical ou dados biométricos, para a finalidade de orçamento.</p>
+
+    <h3>2.2. Dados coletados automaticamente</h3>
+    <p>Quando você acessa o site, podem ser coletados automaticamente dados como endereço IP, data e hora de acesso,
+      tipo de navegador, dispositivo, sistema operacional e páginas visitadas. Esses dados podem ser usados para
+      segurança, funcionamento e melhoria do site, conforme as ferramentas efetivamente utilizadas.</p>
+
+    <h3>2.3. Dados recebidos por WhatsApp e redes sociais</h3>
+    <p>Se você clicar nos links de WhatsApp ou redes sociais, será direcionado para plataformas de terceiros. O
+      tratamento realizado por essas plataformas é regulado pelas políticas de privacidade delas. A CBOX
+      Containers pode receber as informações que você decidir enviar por esses canais, como nome, telefone e
+      conteúdo da mensagem.</p>
+
+    <h2 id="finalidades">3. Para que usamos seus dados e com quais bases legais</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="finalidades">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Dados</th>
+            <th scope="col">Finalidade</th>
+            <th scope="col">Base legal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nome, e-mail, telefone, modelo de interesse e mensagem</td>
+            <td>Responder ao pedido de orçamento, elaborar a proposta e manter contato sobre o possível negócio.</td>
+            <td>Art. 7º, V, da LGPD — execução de contrato ou procedimentos preliminares relacionados a contrato, a
+              pedido do titular.</td>
+          </tr>
+          <tr>
+            <td>CEP</td>
+            <td>Estimar atendimento, cobertura ou frete, quando aplicável ao orçamento.</td>
+            <td>Art. 7º, V, da LGPD, quando necessário para a proposta; ou consentimento, quando o uso for opcional.
+            </td>
+          </tr>
+          <tr>
+            <td>Nome e e-mail</td>
+            <td>Enviar comunicações de marketing, como novidades e promoções.</td>
+            <td>Art. 7º, I, da LGPD — consentimento.</td>
+          </tr>
+          <tr>
+            <td>Dados de navegação e registros de acesso</td>
+            <td>Segurança do site, prevenção a fraudes, funcionamento e melhoria dos serviços.</td>
+            <td>Art. 7º, IX, da LGPD — legítimo interesse, quando aplicável; ou outra base legal pertinente.</td>
+          </tr>
+          <tr>
+            <td>Dados necessários à emissão de nota fiscal e cumprimento de obrigações</td>
+            <td>Cumprir obrigações legais, fiscais e regulatórias.</td>
+            <td>Art. 7º, II, da LGPD — cumprimento de obrigação legal ou regulatória.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Quando o tratamento depender de consentimento, ele será solicitado de forma clara, separada e específica.
+      Você poderá revogar o consentimento a qualquer momento, sem afetar a legalidade do tratamento realizado
+      antes da revogação.</p>
+
+    <h2 id="necessidade">4. O fornecimento dos dados é necessário?</h2>
+    <p>O nome, o e-mail e o telefone são necessários para responder ao pedido e entrar em contato sobre o orçamento.
+      O CEP é necessário quando você deseja uma estimativa de atendimento, cobertura ou frete. Se você não
+      fornecer esses dados, a CBOX Containers poderá não conseguir elaborar ou enviar a proposta solicitada.</p>
+    <p>Campos opcionais serão identificados como opcionais. Não condicionaremos o atendimento do orçamento ao
+      consentimento para recebimento de marketing.</p>
+
+    <h2 id="compartilhamento">5. Com quem compartilhamos seus dados</h2>
+    <p>A CBOX Containers pode compartilhar dados pessoais com terceiros que auxiliam na operação do site e do
+      atendimento, sempre dentro das finalidades informadas e com medidas de proteção adequadas. Isso pode
+      incluir:</p>
+    <ul>
+      <li>Provedores de hospedagem e infraestrutura do site;</li>
+      <li>Provedores de e-mail e serviços de formulário;</li>
+      <li>Sistemas de CRM e atendimento comercial;</li>
+      <li>Serviços de mensagens, como WhatsApp, quando você optar por esse canal;</li>
+      <li>Ferramentas de análise de acesso e segurança;</li>
+      <li>Autoridades públicas, quando houver obrigação legal ou ordem válida.</li>
+    </ul>
+    <p>Não vendemos dados pessoais. Também não compartilhamos dados para finalidades incompatíveis com as informadas
+      nesta Política, salvo quando houver outra base legal que autorize.</p>
+    <p>Se houver uma operação de reorganização, fusão, aquisição ou transferência de ativos, os dados poderão ser
+      transferidos, observadas as obrigações legais e a continuidade das proteções previstas nesta Política.</p>
+
+    <h2 id="transferencia">6. Transferência internacional de dados</h2>
+    <p>Alguns fornecedores de tecnologia, hospedagem, e-mail, mensagens ou análise podem estar localizados fora do
+      Brasil ou armazenar dados em outros países. Quando isso ocorrer, a CBOX Containers adotará medidas para que
+      a transferência observe a LGPD e ocorra com garantias adequadas de proteção, conforme a legislação
+      aplicável.</p>
+
+    <h2 id="retencao">7. Por quanto tempo guardamos seus dados</h2>
+    <p>Os dados são mantidos pelo tempo necessário para cumprir as finalidades para as quais foram coletados. De
+      forma geral:</p>
+    <ul>
+      <li><strong>Orçamentos:</strong> enquanto a proposta estiver em análise ou válida e pelo período necessário
+        ao relacionamento comercial, observados os prazos legais aplicáveis;</li>
+      <li><strong>Obrigações fiscais e legais:</strong> pelo prazo exigido pela legislação;</li>
+      <li><strong>Segurança e prevenção a fraudes:</strong> pelo período necessário à proteção do site e da
+        empresa;</li>
+      <li><strong>Marketing:</strong> até a revogação do consentimento ou até o término da finalidade, o que
+        ocorrer primeiro.</li>
+    </ul>
+    <p>Quando não houver mais base legal para a conservação, os dados serão eliminados ou anonimizados, salvo quando
+      a lei permitir ou exigir sua manutenção.</p>
+
+    <h2 id="direitos">8. Seus direitos como titular</h2>
+    <p>Nos termos do art. 18 da LGPD, você pode solicitar, a qualquer momento:</p>
+    <ul>
+      <li>Confirmação da existência de tratamento;</li>
+      <li>Acesso aos dados;</li>
+      <li>Correção de dados incompletos, inexatos ou desatualizados;</li>
+      <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade
+        com a LGPD;</li>
+      <li>Portabilidade dos dados, nos termos da regulamentação aplicável;</li>
+      <li>Eliminação dos dados tratados com consentimento, ressalvadas as hipóteses legais de conservação;</li>
+      <li>Informação sobre compartilhamento de dados;</li>
+      <li>Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa;</li>
+      <li>Revogação do consentimento, quando aplicável.</li>
+    </ul>
+
+    <h2 id="exercer">9. Como exercer seus direitos</h2>
+    <p>Para exercer seus direitos, entre em contato pelo e-mail <a
+        href="mailto:cboxcontainersadm@gmail.com">cboxcontainersadm@gmail.com</a>. Você também pode utilizar o canal
+      de contato informado no site.</p>
+    <p>Para proteger seus dados, poderemos solicitar informações adicionais que permitam confirmar sua identidade. O
+      pedido será analisado e respondido nos prazos legais aplicáveis. O exercício dos direitos é gratuito,
+      observadas as hipóteses legais de cobrança previstas na LGPD.</p>
+    <p>Se você não ficar satisfeito com a resposta, poderá peticionar perante a Autoridade Nacional de Proteção de
+      Dados (ANPD) ou perante os organismos de defesa do consumidor.</p>
+
+    <h2 id="cookies">10. Cookies e tecnologias semelhantes</h2>
+    <p>Cookies são pequenos arquivos armazenados no seu navegador que ajudam o site a funcionar, lembrar
+      preferências e entender como os visitantes utilizam as páginas. O site pode utilizar as seguintes
+      categorias:</p>
+    <ul>
+      <li><strong>Cookies essenciais:</strong> necessários para funcionamento e segurança do site; não dependem de
+        consentimento;</li>
+      <li><strong>Cookies analíticos:</strong> ajudam a entender o uso do site e melhorar a experiência; quando
+        exigido, dependem de consentimento;</li>
+      <li><strong>Cookies de marketing:</strong> podem ser usados para medir campanhas e apresentar conteúdo
+        relevante; dependem de consentimento quando exigido.</li>
+    </ul>
+    <p>Você pode gerenciar cookies nas configurações do seu navegador e, quando disponível, no banner ou painel de
+      preferências do site. A recusa de cookies não essenciais pode afetar algumas funcionalidades, mas não
+      impedirá o acesso às informações institucionais.</p>
+    <p>Se o site não utilizar determinada categoria de cookies, esta Política será interpretada de forma compatível
+      com a prática efetiva do site.</p>
+
+    <h2 id="seguranca">11. Segurança dos dados</h2>
+    <p>A CBOX Containers adota medidas técnicas e administrativas razoáveis para proteger os dados pessoais contra
+      acesso não autorizado, perda, alteração, destruição ou divulgação indevida. Essas medidas podem incluir
+      controle de acesso, uso de conexões seguras, restrição de acesso a pessoas autorizadas e rotinas de backup e
+      monitoramento.</p>
+    <p>Apesar dos esforços, nenhum sistema de informação é totalmente imune a incidentes. Caso ocorra um incidente
+      de segurança relevante, a CBOX Containers adotará as providências cabíveis e fará as comunicações exigidas
+      pela legislação e pela ANPD.</p>
+
+    <h2 id="menores">12. Crianças e adolescentes</h2>
+    <p>O site da CBOX Containers é direcionado a pessoas interessadas em containers e a atividades comerciais, não
+      sendo destinado intencionalmente a crianças ou adolescentes. Caso dados de menores sejam eventualmente
+      informados, o tratamento deverá observar o melhor interesse do menor e as regras específicas da LGPD, com
+      participação do responsável legal quando necessário.</p>
+
+    <h2 id="alteracoes">13. Alterações desta Política</h2>
+    <p>Esta Política pode ser atualizada para refletir mudanças nas práticas da CBOX Containers, no site ou na
+      legislação. A versão mais recente estará sempre disponível nesta página, com a data de atualização. Quando a
+      alteração for relevante, poderemos informar por meio dos canais de contato disponíveis.</p>
+
+    <h2 id="contato">14. Contato e autoridade competente</h2>
+    <p>Para dúvidas, solicitações ou reclamações sobre esta Política ou sobre o tratamento de seus dados pessoais,
+      entre em contato pelo e-mail <a href="mailto:cboxcontainersadm@gmail.com">cboxcontainersadm@gmail.com</a>.</p>
+    <p>Você também pode consultar a Autoridade Nacional de Proteção de Dados (ANPD) para obter informações sobre
+      seus direitos e sobre a legislação de proteção de dados.</p>
+
+    <h2 id="legislacao">15. Legislação aplicável</h2>
+    <p>Esta Política é regida pela legislação brasileira, especialmente pela Lei Geral de Proteção de Dados Pessoais
+      (Lei nº 13.709/2018), pelo Código de Defesa do Consumidor (Lei nº 8.078/1990) e pelo Marco Civil da Internet
+      (Lei nº 12.965/2014), sem prejuízo de outras normas aplicáveis.</p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>© 2026 CBOX Containers. Todos os direitos reservados.</p>
+      <div class="footer-links">
+        <a href="/">Início</a>
+        <a href="/aviso-de-privacidade.html">Aviso de Privacidade</a>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
+

@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { Mail, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Facebook, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { QuoteForm } from './QuoteForm';
 
 interface ContactSectionProps {
@@ -79,20 +79,19 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialContainer
                       >
                         (27) 99311-1694
                       </a>
-
                     </div>
                   </div>
                 </div>
 
-                {/* Email (comercial@cboxcontainers.com.br) */}
+                {/* Email (cboxcontainersadm@gmail.com) */}
                 <div className="flex items-start gap-3.5">
                   <div className="p-2.5 bg-[#e12411]/10 text-[#e12411] rounded mt-0.5">
                     <Mail className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-white font-semibold mb-0.5">E-mail Comercial</strong>
+                    <strong className="block text-white font-semibold mb-0.5">E-mail</strong>
                     <a
-                      href="mailto:comercial@cboxcontainers.com.br"
+                      href="mailto:cboxcontainersadm@gmail.com"
                       className="text-slate-300 hover:text-white transition-colors"
                     >
                       cboxcontainersadm@gmail.com
@@ -100,7 +99,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialContainer
                   </div>
                 </div>
 
-                {/* Endereço (Arraial do Cabo - RJ/Atendimento em todo o Brasil) */}
+                {/* Endereço (Vitória - ES/Atendimento em todo o Brasil) */}
                 <div className="flex items-start gap-3.5">
                   <div className="p-2.5 bg-[#e12411]/10 text-[#e12411] rounded mt-0.5">
                     <MapPin className="w-5 h-5" aria-hidden="true" />
@@ -113,15 +112,33 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialContainer
               </div>
             </div>
 
-            {/* Garantia de Qualidade CBOX Containers */}
-            <div className="mt-8 pt-4 border-t border-slate-800 text-xs text-slate-300 space-y-2">
-              <div className="flex items-center gap-2 text-[#e12411] font-bold uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>Garantia de Qualidade CBOX Containers</span>
+            {/* Redes Sociais */}
+            <div className="mt-8 pt-6 border-t border-slate-700">
+              <span className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                Redes Sociais
+              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://www.instagram.com/cboxcontainersvendas/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram da CBOX Containers"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#141b21] border border-slate-700 text-slate-200 hover:text-white hover:border-[#e12411] hover:bg-[#e12411] transition-colors text-xs font-semibold"
+                >
+                  <Instagram className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Instagram</span>
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61595759740590&locale=pt_BR"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook da CBOX Containers"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#141b21] border border-slate-700 text-slate-200 hover:text-white hover:border-[#e12411] hover:bg-[#e12411] transition-colors text-xs font-semibold"
+                >
+                  <Facebook className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Facebook</span>
+                </a>
               </div>
-              <p className="leading-relaxed text-slate-400">
-                Containers inspecionados com laudo técnico e entrega com logística para todo o Brasil.
-              </p>
             </div>
           </div>
         </div>

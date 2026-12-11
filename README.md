@@ -1,20 +1,61 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# CBOX Containers — Site Institucional e Catálogo de Venda
 
-# Run and deploy your AI Studio app
+Landing page institucional e catálogo de containers da **CBOX Containers**, desenvolvida para apresentar os modelos disponíveis para venda, especificações técnicas e canais diretos de orçamento com atendimento em todo o Brasil.
 
-This contains everything you need to run your app locally.
+## Principais Funcionalidades
 
-View your app in AI Studio: https://ai.studio/apps/02be6199-c23b-44da-9deb-5b26eca89884
+- **Banner Principal (`Hero`)**: apresentação da empresa, destaques comerciais e acesso rápido ao catálogo e atendimento.
+- **Catálogo de Containers (`ProductsSection` & `ProductModal`)**: exibição centralizada dos modelos disponíveis (**Container Dry 20' e 40'**, **Container Reefer Refrigerado** e **Container High Cube 40' HC**), com botão **"Ver tamanho"** abrindo a ficha técnica completa (dimensões, volume útil, tara e carga máxima).
+- **Formulário de Orçamento (`QuoteForm`, `ContactSection` e `QuoteModal`)**: formulário acessível com validação pós-interação, disponível tanto na seção `#contato` quanto no modal acionado pelo cabeçalho e pela ficha técnica dos produtos, gerando mensagens pré-preenchidas para envio via WhatsApp ou e-mail.
+- **Canais de Atendimento (`ContactSection`, `Footer` e `FloatingWhatsApp`)**: links diretos para WhatsApp comercial (`(27) 99311-1694` e `(27) 99813-0287`), e-mail (`comercial@cboxcontainers.com.br`) e botão flutuante de atendimento.
 
-## Run Locally
+## Tecnologias Utilizadas
 
-**Prerequisites:**  Node.js
+- **React 19** + **TypeScript**
+- **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Lucide React** (ícones)
 
+## Estrutura Principal
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```text
+src/
+├── App.tsx                       # Composição das seções e controle do modal de orçamento
+├── index.css                     # Estilos globais, utilitários de acessibilidade e validação
+├── types.ts                      # Interfaces TypeScript (ContainerProduct, etc.)
+├── data/
+│   └── products.ts               # Dados e dimensões dos modelos de containers
+└── components/
+    ├── Navbar.tsx                # Cabeçalho fixo com navegação e CTA
+    ├── Hero.tsx                  # Banner inicial
+    ├── ProductsSection.tsx       # Cards de produtos
+    ├── ProductModal.tsx          # Modal com ficha técnica e dimensões
+    ├── WhyChooseUs.tsx           # Seção institucional "Sobre a CBOX Containers"
+    ├── ContactSection.tsx        # Seção de contato e canais de atendimento
+    ├── QuoteForm.tsx             # Formulário compartilhado de orçamento
+    ├── QuoteModal.tsx            # Modal nativo (<dialog>) com formulário de orçamento
+    ├── Footer.tsx                # Rodapé
+    └── FloatingWhatsApp.tsx      # Botão flutuante do WhatsApp
+```
+
+## Como Executar Localmente
+
+**Pré-requisitos:** Node.js e npm.
+
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Inicie o servidor de desenvolvimento (porta `3000`):
+   ```bash
+   npm run dev
+   ```
+3. Para gerar o build de produção:
+   ```bash
+   npm run build
+   ```
+4. Para visualizar o build localmente ou verificar tipos TypeScript:
+   ```bash
+   npm run preview
+   npm run lint
+   ```

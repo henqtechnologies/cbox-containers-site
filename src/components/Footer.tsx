@@ -1,6 +1,6 @@
 import React from 'react';
 import { Logo } from './Logo';
-import { Mail, MapPin, MessageCircle, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, ArrowRight, Instagram, Facebook } from 'lucide-react';
 
 interface FooterProps {
   onOpenQuoteModal: () => void;
@@ -46,7 +46,28 @@ export const Footer: React.FC<FooterProps> = () => {
             <p className="text-xs text-slate-400 leading-relaxed pr-4">
               A CBOX Containers atua no mercado de vendas de containers e atuamos em todo o Brasil.
             </p>
-
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.instagram.com/cboxcontainersvendas/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram da CBOX Containers"
+                title="Instagram"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-[#141b21] border border-slate-800 text-slate-300 hover:text-white hover:border-[#e12411] hover:bg-[#e12411] transition-colors"
+              >
+                <Instagram className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61595759740590&locale=pt_BR"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook da CBOX Containers"
+                title="Facebook"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-md bg-[#141b21] border border-slate-800 text-slate-300 hover:text-white hover:border-[#e12411] hover:bg-[#e12411] transition-colors"
+              >
+                <Facebook className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -118,7 +139,7 @@ export const Footer: React.FC<FooterProps> = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#e12411] shrink-0" />
-                <a href="mailto:comercial@cboxcontainers.com.br" className="hover:text-white transition-colors">
+                <a href="mailto:cboxcontainersadm@gmail.com" className="hover:text-white transition-colors">
                   cboxcontainersadm@gmail.com
                 </a>
               </div>
@@ -137,9 +158,21 @@ export const Footer: React.FC<FooterProps> = () => {
           <p>
             © 2026 CBOX Containers. Todos os direitos reservados.
           </p>
-          <div className="flex items-center gap-4 text-slate-400">
-            <span>Venda de Containers</span>
-            <span>·</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+            <a
+              href="/politica-de-privacidade.html"
+              className="hover:text-white underline underline-offset-2 transition-colors"
+            >
+              Política de Privacidade
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/aviso-de-privacidade.html"
+              className="hover:text-white underline underline-offset-2 transition-colors"
+            >
+              Aviso de Privacidade
+            </a>
+            <span aria-hidden="true">·</span>
             <span>Atendimento em Todo o Brasil</span>
           </div>
         </div>

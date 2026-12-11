@@ -61,6 +61,10 @@
   border-color: #15803d;
 }
 
+.consent-field:has(.form-checkbox:is(:user-invalid, .user-invalid-fallback)) .error-msg {
+  display: flex;
+}
+
 .quote-dialog:modal {
   overscroll-behavior: contain;
 }
