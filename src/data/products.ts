@@ -1,4 +1,7 @@
 import { ContainerProduct } from '../types';
+import containerDryImage from '../assets/images/container-dry.jpeg';
+import containerReeferImage from '../assets/images/container-reefer.jpg';
+import highCubeImage from '../assets/images/dry_high_cube_container_1790462895045.jpg';
 
 export const PRODUCTS: ContainerProduct[] = [
   {
@@ -21,7 +24,7 @@ export const PRODUCTS: ContainerProduct[] = [
       'Portas duplas com travas de segurança',
       'Piso naval tratado',
     ],
-    image: '/src/assets/images/container-dry.jpeg',
+    image: containerDryImage,
   },
   {
     id: 'container-reefer',
@@ -43,7 +46,7 @@ export const PRODUCTS: ContainerProduct[] = [
       'Piso em alumínio canaletado (T-Bar)',
       'Ideal para alimentos e fármacos',
     ],
-    image: '/src/assets/images/container-reefer.jpg',
+    image: containerReeferImage,
   },
   {
     id: 'container-high-cube',
@@ -65,7 +68,7 @@ export const PRODUCTS: ContainerProduct[] = [
       'Excelente cubicagem útil',
       'Perfeito para escritórios e moradia',
     ],
-    image: '/src/assets/images/dry_high_cube_container_1790462895045.jpg',
+    image: highCubeImage,
   },
 
 ];
