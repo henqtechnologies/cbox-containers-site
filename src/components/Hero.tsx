@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, CheckCircle2, ShieldCheck, Truck } from 'lucide-react';
+import heroPortImage from '../assets/images/hero_port_containers_1790462884744.jpg';
 
 interface HeroProps {
   onOpenQuoteModal: () => void;
@@ -11,13 +12,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuoteModal }) => {
       {/* Background Image with Dark Industrial Gradient Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/src/assets/images/hero_port_containers_1790462884744.jpg"
+          src={heroPortImage}
           alt="Terminal portuário e pátio logístico de containers CBOX Containers"
-          className="w-full h-full object-cover object-center opacity-35"
+          className="w-full h-full object-cover object-[62%_center] sm:object-center opacity-90"
           referrerPolicy="no-referrer"
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#141b21] via-[#141b21]/90 to-[#141b21]/60" />
-        <div className="absolute inset-0 bg-radial at-top-left from-transparent via-transparent to-[#141b21]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#141b21]/85 via-[#141b21]/55 to-[#141b21]/25" />
+        <div className="absolute inset-0 bg-radial at-top-left from-transparent via-transparent to-[#141b21]/45" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
