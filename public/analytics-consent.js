@@ -228,13 +228,14 @@
       <div id="cbox-cookie-copy">
         <strong id="cbox-cookie-title">Sua privacidade importa</strong>
         <p id="cbox-cookie-description">
-          Usamos o Google Analytics e o Meta Pixel para medir o uso do site e a eficácia da publicidade. Só serão ativados se você aceitar.
+          Ao aceitar, você permite cookies de análise e publicidade do Google Analytics e do Meta Pixel (Meta Platforms).
+          Se recusar, os dois serão bloqueados.
           Consulte a <a href="/politica-de-privacidade.html#cookies">Política de Privacidade</a>.
         </p>
       </div>
       <div id="cbox-cookie-actions">
-        <button id="cbox-cookie-reject" type="button">Recusar análise e publicidade</button>
-        <button id="cbox-cookie-accept" type="button">Aceitar análise e publicidade</button>
+        <button id="cbox-cookie-reject" type="button">Recusar análise</button>
+        <button id="cbox-cookie-accept" type="button">Aceitar análise</button>
       </div>
     </div>
   `;
