@@ -1,9 +1,12 @@
 (() => {
   const measurementId = 'G-XNSDBDFR17';
+  const pixelId = '1188539403569182';
   const storageKey = 'cbox-analytics-consent';
   const consentDuration = 180 * 24 * 60 * 60 * 1000;
   let analyticsInitialized = false;
   let analyticsConfigured = false;
+  let pixelInitialized = false;
+  let consent = null;
 
   const readConsent = () => {
     try {
@@ -29,10 +32,10 @@
     }
   };
 
-  const clearAnalyticsCookies = () => {
-    const analyticsCookies = document.cookie.split(';')
+  const clearTrackingCookies = () => {
+    const trackingCookies = document.cookie.split(';')
       .map((cookie) => cookie.trim().split('=')[0])
-      .filter((name) => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)/.test(name));
+      .filter((name) => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)|^_fbp$|^_fbc$/.test(name));
     const hostname = window.location.hostname;
     const domains = [hostname, `.${hostname}`];
 
@@ -41,7 +44,7 @@
       domains.push(rootDomain, `.${rootDomain}`);
     }
 
-    for (const name of analyticsCookies) {
+    for (const name of trackingCookies) {
       document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
       for (const domain of domains) {
         document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${domain}; SameSite=Lax`;
@@ -49,13 +52,23 @@
     }
   };
 
-  const setAnalyticsConsent = (value) => {
+  const trackMetaEvent = (eventName) => {
+    if (consent === 'accepted' && pixelInitialized) {
+      window.fbq('track', eventName);
+    }
+  };
+
+  const setTrackingConsent = (value) => {
+    consent = value;
     if (value !== 'accepted') {
       if (analyticsInitialized) {
         window.gtag('consent', 'update', { analytics_storage: 'denied' });
       }
-      if (value === 'rejected' || analyticsInitialized) {
-        clearAnalyticsCookies();
+      if (pixelInitialized) {
+        window.fbq('consent', 'revoke');
+      }
+      if (value === 'rejected' || analyticsInitialized || pixelInitialized) {
+        clearTrackingCookies();
       }
       return;
     }
@@ -87,6 +100,29 @@
       analyticsConfigured = true;
     }
     window.gtag('event', 'page_view');
+
+    if (!pixelInitialized) {
+      window.fbq = function fbq() {
+        window.fbq.callMethod
+          ? window.fbq.callMethod.apply(window.fbq, arguments)
+          : window.fbq.queue.push(arguments);
+      };
+      if (!window._fbq) window._fbq = window.fbq;
+      window.fbq.push = window.fbq;
+      window.fbq.loaded = true;
+      window.fbq.version = '2.0';
+      window.fbq.queue = [];
+      window.fbq('init', pixelId);
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(script);
+      pixelInitialized = true;
+    } else {
+      window.fbq('consent', 'grant');
+    }
+    trackMetaEvent('PageView');
   };
 
   const style = document.createElement('style');
@@ -192,13 +228,13 @@
       <div id="cbox-cookie-copy">
         <strong id="cbox-cookie-title">Sua privacidade importa</strong>
         <p id="cbox-cookie-description">
-          Usamos o Google Analytics para entender como o site é utilizado. A ferramenta só será ativada se você aceitar.
+          Usamos o Google Analytics e o Meta Pixel para medir o uso do site e a eficácia da publicidade. Só serão ativados se você aceitar.
           Consulte a <a href="/politica-de-privacidade.html#cookies">Política de Privacidade</a>.
         </p>
       </div>
       <div id="cbox-cookie-actions">
-        <button id="cbox-cookie-reject" type="button">Recusar análise</button>
-        <button id="cbox-cookie-accept" type="button">Aceitar análise</button>
+        <button id="cbox-cookie-reject" type="button">Recusar análise e publicidade</button>
+        <button id="cbox-cookie-accept" type="button">Aceitar análise e publicidade</button>
       </div>
     </div>
   `;
@@ -212,10 +248,10 @@
   settings.setAttribute('aria-expanded', 'false');
   document.body.appendChild(settings);
 
-  let consent = readConsent();
+  consent = readConsent();
   panel.hidden = consent !== null;
   settings.hidden = consent === null;
-  setAnalyticsConsent(consent);
+  setTrackingConsent(consent);
 
   const closePanel = () => {
     panel.hidden = true;
@@ -226,7 +262,7 @@
   const chooseConsent = (value) => {
     consent = value;
     saveConsent(value);
-    setAnalyticsConsent(value);
+    setTrackingConsent(value);
     closePanel();
   };
 
@@ -238,4 +274,14 @@
     settings.setAttribute('aria-expanded', 'true');
     document.getElementById('cbox-cookie-accept').focus();
   });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href]');
+    if (link && new URL(link.href, window.location.href).hostname === 'wa.me') {
+      trackMetaEvent('Contact');
+    }
+  });
+
+  document.addEventListener('cbox:quote-submitted', () => trackMetaEvent('Lead'));
 })();

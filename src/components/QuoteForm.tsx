@@ -281,6 +281,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
       message: formData.message.trim(),
       consent: formData.consent,
     });
+    document.dispatchEvent(new CustomEvent('cbox:quote-submitted'));
   };
 
   const handleResetForm = () => {
