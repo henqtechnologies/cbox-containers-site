@@ -106,7 +106,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <ShieldCheck className="w-4 h-4 text-[#e12411]" aria-hidden="true" />
               Garantia de Qualidade CBOX Containers
             </span>
-            <span>+55 27 99311-1694</span>
+            <span>WhatsApp (orçamento): +55 27 99311-1694</span>
           </div>
         </div>
       </div>

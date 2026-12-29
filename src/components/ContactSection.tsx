@@ -64,20 +64,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ initialContainer
                     <strong className="block text-white font-semibold mb-1">WhatsApp Comercial</strong>
                     <div className="flex flex-col items-start gap-1">
                       <a
-                        href="https://wa.me/5527998130287?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-slate-300 hover:text-emerald-400 underline transition-colors py-0.5"
-                      >
-                        (27) 99813-0287
-                      </a>
-                      <a
                         href="https://wa.me/5527993111694?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-slate-300 hover:text-emerald-400 underline transition-colors py-0.5"
                       >
-                        (27) 99311-1694
+                        WhatsApp (orçamento): (27) 99311-1694
+                      </a>
+                      <a
+                        href="https://wa.me/5527998130287?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-slate-300 hover:text-emerald-400 underline transition-colors py-0.5"
+                      >
+                        Telefone alternativo: (27) 99813-0287
                       </a>
                     </div>
                   </div>

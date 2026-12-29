@@ -7,7 +7,7 @@ Landing page institucional e catálogo de containers da **CBOX Containers**, des
 - **Banner Principal (`Hero`)**: apresentação da empresa, destaques comerciais e acesso rápido ao catálogo e atendimento.
 - **Catálogo de Containers (`ProductsSection` & `ProductModal`)**: exibição centralizada dos modelos disponíveis (**Container Dry 20' e 40'**, **Container Reefer Refrigerado** e **Container High Cube 40' HC**), com botão **"Ver tamanho"** abrindo a ficha técnica completa (dimensões, volume útil, tara e carga máxima).
 - **Formulário de Orçamento (`QuoteForm`, `ContactSection` e `QuoteModal`)**: formulário acessível com validação pós-interação, disponível tanto na seção `#contato` quanto no modal acionado pelo cabeçalho e pela ficha técnica dos produtos, gerando mensagens pré-preenchidas para envio via WhatsApp ou e-mail.
-- **Canais de Atendimento (`ContactSection`, `Footer` e `FloatingWhatsApp`)**: links diretos para WhatsApp comercial (`(27) 99311-1694` e `(27) 99813-0287`), e-mail (`comercial@cboxcontainers.com.br`) e botão flutuante de atendimento.
+- **Canais de Atendimento (`ContactSection`, `Footer` e `FloatingWhatsApp`)**: WhatsApp para orçamento (`(27) 99311-1694`) e telefone alternativo (`(27) 99813-0287`), além de e-mail (`comercial@cboxcontainers.com.br`) e botão flutuante de atendimento.
 
 ## Tecnologias Utilizadas
 
