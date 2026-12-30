@@ -247,8 +247,8 @@
       <div id="cbox-cookie-copy">
         <strong id="cbox-cookie-title">Sua privacidade importa</strong>
         <p id="cbox-cookie-description">
-          Ao aceitar, você permite cookies de análise e publicidade do Google Analytics e do Meta Pixel (Meta Platforms).
-          Se recusar, os dois serão bloqueados.
+          Ao aceitar, você permite cookies de análise do Google Analytics e do Microsoft Clarity, além de cookies de análise e publicidade do Meta Pixel (Meta Platforms).
+          O Clarity usa mapas de calor e gravações de sessão para entender como o site é usado e ajudar a melhorá-lo. Se recusar, os três serão bloqueados.
           Consulte a <a href="/politica-de-privacidade.html#cookies">Política de Privacidade</a>.
         </p>
       </div>
