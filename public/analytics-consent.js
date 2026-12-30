@@ -6,6 +6,7 @@
   let analyticsInitialized = false;
   let analyticsConfigured = false;
   let pixelInitialized = false;
+  let clarityInitialized = false;
   let consent = null;
 
   const readConsent = () => {
@@ -35,7 +36,7 @@
   const clearTrackingCookies = () => {
     const trackingCookies = document.cookie.split(';')
       .map((cookie) => cookie.trim().split('=')[0])
-      .filter((name) => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)|^_fbp$|^_fbc$/.test(name));
+      .filter((name) => /^_ga(?:_|$)|^_gid$|^_gat(?:_|$)|^_fbp$|^_fbc$|^_clck$|^_clsk$/.test(name));
     const hostname = window.location.hostname;
     const domains = [hostname, `.${hostname}`];
 
@@ -67,7 +68,10 @@
       if (pixelInitialized) {
         window.fbq('consent', 'revoke');
       }
-      if (value === 'rejected' || analyticsInitialized || pixelInitialized) {
+      if (clarityInitialized && typeof window.clarity === 'function') {
+        window.clarity('consent', false);
+      }
+      if (value === 'rejected' || analyticsInitialized || pixelInitialized || clarityInitialized) {
         clearTrackingCookies();
       }
       return;
@@ -123,6 +127,21 @@
       window.fbq('consent', 'grant');
     }
     trackMetaEvent('PageView');
+
+    if (!clarityInitialized) {
+      window.clarity = window.clarity || function clarity() {
+        (window.clarity.q = window.clarity.q || []).push(arguments);
+      };
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.clarity.ms/tag/100wid86seu';
+      document.head.appendChild(script);
+      clarityInitialized = true;
+    }
+    if (typeof window.clarity === 'function') {
+      window.clarity('consent', true);
+    }
   };
 
   const style = document.createElement('style');
